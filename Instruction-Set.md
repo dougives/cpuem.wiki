@@ -11,7 +11,7 @@
 * **offset**: Offset from current program counter.
 
 ## Operation
-    0   1    3     4      8     12      16
+    0   1    3     4      8       12      16
     | 0 | 11 | imm | type | opmap | opsel | imm...  
 
 * **imm**: Set to use immediate value for operation. Unset to use stack value for operation.
@@ -21,3 +21,4 @@
 * **imm**: Immediate value following instruction, must be 2-byte aligned.
 
 ### Types
+Types are represented by a four bit field, allowing up to 16 types. Fifteen are in use. Numerical types have a two bit size selection field. Possible integer sizes are 1, 2, 4, and 8 bytes. Possible floating point sizes are half, single, double, and quad -- but only single and double are implemented.
