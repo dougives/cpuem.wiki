@@ -16,7 +16,7 @@
 
 * **imm**: Set to use immediate value for operation. Unset to use stack value for operation.
 * **type**: Data-type of operation. See 'Types' subheading.
-* **opmap**: Selects one of sixteen operation maps.
+* **opmap**: Selects one of sixteen operation maps. See 'Opmap' subheading.
 * **opsel**: Selects one of sixteen operations from an opmap.
 * **imm**: Immediate value following instruction, must be 2-byte aligned.
 
@@ -34,3 +34,15 @@ Types are represented by a four bit field, allowing up to 16 types. Fifteen are 
         + 01: Node.
         + 10: List.
         + 11: Reserved.
+
+### Opmaps
+There are sixteen opmaps available. Each opmap specifies a set of sixteen instructions, for a maximum of 256 instructions. There is only one opmap defined:
+
+    default opmap:
+
+       |   00   |   01   |   10   |   11   |
+    00 |  nop   |  swap  |  dup   |  drop  |
+    01 |   +    |   -    |   *    |   /    |
+    10 |   &    |   |    |   ~    |   ^    |
+    11 |   <    |   >    |   <<   |   >>   | 
+
