@@ -1,4 +1,4 @@
-There is support for immediate lists of values, and lists of lists(maybe?). 
+There is support for immediate lists of values, and lists of lists. 
 
 Lists have a small header, and then a series of entries:
 
