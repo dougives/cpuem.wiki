@@ -8,3 +8,14 @@ Integers can be signed and unsigned. Signed integers are in two's-complement for
 Floats can be of size half, single, double, or quad (that is 2, 4, 8, or 16 bytes). Only single and double are implemented. Floats are stored as IEEE-754 specifies.
 
 # Reference Types
+## Function
+A function reference is a sha256 hash value (that is 32 bytes).
+
+## Node
+A node reference is a sha256 hash value (that is 32 bytes).
+
+## List
+See list ...
+
+## Reserved
+The typecode 0xf is reserved.
