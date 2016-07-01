@@ -21,4 +21,16 @@
 * **imm**: Immediate value following instruction, must be 2-byte aligned.
 
 ### Types
-Types are represented by a four bit field, allowing up to 16 types. Fifteen are in use. Numerical types have a two bit size selection field. Possible integer sizes are 1, 2, 4, and 8 bytes. Possible floating point sizes are half, single, double, and quad -- but only single and double are implemented.
+Types are represented by a four bit field, allowing up to 16 types. Fifteen are in use. Numerical types have a two bit size selection field. Possible integer sizes are 1, 2, 4, and 8 bytes. Possible floating point sizes are half, single, double, and quad -- but only single and double are implemented. Integers have an additional bit flag to indicate signedness.
+
+* 0: Integer.
+    - Sign bit flag.
+        + Two bit size selection.
+* 1: Other.
+    - 0: Float.
+        + Two bit size selection.
+    - 1: Reference.
+        + 00: Function.
+        + 01: Node.
+        + 10: List.
+        + 11: Reserved.
