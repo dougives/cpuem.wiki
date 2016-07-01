@@ -8,7 +8,7 @@
 * **z**: Set flag to use zero as immediate comparison value.
 * **eq**: Set flag to test for equality.
 * **sign**: Sign bit for offset (branch direction).
-* **offset**: Offset from current program counter.
+* **offset**: Offset from current program counter, in two byte steps. (i.e. offset in bytes = offset << 1)
 
 ## Operation
     0   1    3     4      8       12      16
