@@ -77,28 +77,37 @@
         either letter
         or unicode_digit
 
+    label_name:
+        identifier
+
+    function_name:
+        identifier
+
+    branch_type:
+        br
+        and optionally one of gt lt
+        and optionally eq
+        and optionally z
+
 # Syntactic
 
     program:
         function*
 
     function:
-        identifier '{' word* '}'
+        function_name '{' word* '}'
 
     word:
         label | operation | branch | literal
 
     label:
-        identifier ':'
-
-    label_name:
-        identifier
+        label_name ':'
 
     operation:
         one of the tokens listed in the opmaps
 
     branch:
-        identifier '.' label_name
+        branch_type '.' label_name
 
     literal:
-        integer_literal | real_literal
+        integer_literal | real_literal | list_literal
