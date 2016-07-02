@@ -64,6 +64,8 @@
         either list_literal
         or integer_literal
         or real_literal
+        or function_name
+        or node_name
 
     identifier:
         one of identifier_start
@@ -81,6 +83,9 @@
         identifier
 
     function_name:
+        identifier
+
+    node_name:
         identifier
 
     branch_type:
@@ -110,4 +115,8 @@
         branch_type '.' label_name
 
     literal:
-        integer_literal | real_literal | list_literal
+        integer_literal 
+        | real_literal 
+        | list_literal
+        | function_name
+        | node_name
