@@ -62,3 +62,27 @@
         or unicode_digit
 
 # Syntactic
+
+    program:
+        function*
+
+    function:
+        identifier '{' word* '}'
+
+    word:
+        label | operation | branch | literal
+
+    label:
+        identifier ':'
+
+    label_name:
+        identifier
+
+    operation:
+        one of the tokens listed in the opmaps
+
+    branch:
+        identifier '.' label_name
+
+    literal:
+        integer_literal | real_literal
