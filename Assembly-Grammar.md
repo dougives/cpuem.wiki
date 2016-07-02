@@ -1,5 +1,12 @@
 # Lexical
 
+    whitespace:
+        one or more of whitespace_character
+
+    whitespace_character:
+        either one of unicode class Zs
+        or one of \t \v \f
+
     punctuation:
         one of { } ( ) : .
 
@@ -53,3 +60,5 @@
     identifier_part:
         either letter
         or unicode_digit
+
+# Syntactic
