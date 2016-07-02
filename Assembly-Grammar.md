@@ -8,7 +8,7 @@
         or one of \t \v \f
 
     punctuation:
-        one of { } ( ) : .
+        one of { } [ ] ( ) , . : - 
 
     ascii_digit:
         one of 0 1 2 3 4 5 6 7 8 9
@@ -45,9 +45,25 @@
         . and one or more ascii_digit
 
     real_exponent_part:
-        optionally -
-        and either E or e
-        and one or more  
+        either E or e
+        and optionally -
+        and one or more ascii_digit
+
+    list_literal:
+        [
+        and optionally one or more list_delimited_element_literal
+        and list_element_literal
+        and optionally ,
+        and ]
+
+    list_delimited_element_literal:
+        list_element_literal
+        and ,
+
+    list_element_literal:
+        either list_literal
+        or integer_literal
+        or real_literal
 
     identifier:
         one of identifier_start
