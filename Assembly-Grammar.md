@@ -70,6 +70,7 @@
     identifier:
         one of identifier_start
         and one or more of identifier_part
+		and not keyword or data_type
 
     identifier_start:
         either letter
@@ -94,6 +95,16 @@
         and optionally eq
         and optionally z
 
+    data_type:
+		one of 
+			byte 		sbyte 	int 	uint
+			long 		ulong 	float 	double 
+			function 	node	list	
+
+	keyword:
+		one of
+			halt
+
 # Syntactic
 
     program:
@@ -103,7 +114,7 @@
         function_name '{' word* '}'
 
     word:
-        label | operation | branch | literal
+        label | operation | branch | literal | datatype
 
     label:
         label_name ':'
@@ -120,3 +131,19 @@
         | list_literal
         | function_name
         | node_name
+
+# Example
+The following assembly source code tests if the top byte of the stack is 7. If so, it sends a C-style boolean value to testfn():
+
+	testfor7
+	{
+		byte 7 breq.is7
+			int 0 br.calltest
+		is7:
+			int 0 ~
+
+		calltest:
+			testfn(4)
+		
+		halt
+	}
