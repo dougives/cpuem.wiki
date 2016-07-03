@@ -1,3 +1,5 @@
+Instructions are 16-bit, 2-byte aligned.
+
 # Formats
 ## Branch
     0   1    2    3   4    5      6        16
@@ -39,12 +41,12 @@ Types are represented by a four bit field, allowing up to 16 types. Fifteen are 
 There are sixteen opmaps available. Each opmap specifies a set of sixteen instructions, for a maximum of 256 instructions. There is only one opmap defined:
 
     default opmap:
-
-       |   00   |   01   |   10   |   11   |
-    00 |  nop   |  swap  |  dup   |  drop  |
-    01 |   +    |   -    |   *    |   /    |
-    10 |   &    |   |    |   ~    |   ^    |
-    11 |   <    |   >    |   <<   |   >>   | 
+	
+	       |   00   |   01   |   10   |   11   |
+	    00 |  nop   |  swap  |  dup   |  drop  |
+	    01 |   +    |   -    |   *    |   /    |
+	    10 |   &    |   |    |   ~    |   ^    |
+	    11 |   <    |   >    |   <<   |   >>   | 
 
 ## Message
     0   1      3   4     5         16
