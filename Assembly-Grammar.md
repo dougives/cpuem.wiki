@@ -114,7 +114,12 @@
         function_name '{' word* '}'
 
     word:
-        label | operation | branch | literal | datatype
+        label 
+		| operation 
+		| branch 
+		| literal 
+		| datatype
+		| keyword
 
     label:
         label_name ':'
